@@ -8,6 +8,7 @@ Tento projekt je připravený základ webové aplikace. Nemusíte teď rozumět 
 ## Obsah
 
 - [Co vas ceka](#co-vas-ceka)
+- [Co budete stavet](#co-budete-stavet)
 - [1. Nainstalujte si nastroje](#1-nainstalujte-si-nastroje)
 - [2. Pripravte si Visual Studio Code](#2-pripravte-si-visual-studio-code)
 - [3. Ziskejte vlastni kopii projektu](#3-ziskejte-vlastni-kopii-projektu)
@@ -16,7 +17,8 @@ Tento projekt je připravený základ webové aplikace. Nemusíte teď rozumět 
 - [6. Udelejte prvni malou zmenu](#6-udelejte-prvni-malou-zmenu)
 - [7. Git a GitHub bez stresu](#7-git-a-github-bez-stresu)
 - [8. Kdyz neco nefunguje](#8-kdyz-neco-nefunguje)
-- [9. Tahak pojmu a prikazu](#9-tahak-pojmu-a-prikazu)
+- [9. Zadani praxe](#9-zadani-praxe)
+- [10. Tahak pojmu a prikazu](#10-tahak-pojmu-a-prikazu)
 
 <a id="co-vas-ceka"></a>
 ## Co vas ceka
@@ -38,6 +40,36 @@ flowchart LR
     C --> D[Udelat prvni zmenu]
     D --> E[Ulozit zmenu pres Git]
 ```
+
+<a id="co-budete-stavet"></a>
+## Co budete stavet
+
+Během praxe budete vytvářet jednoduchou aplikaci **Bazar** v rámci Blogic Store.
+
+Jejím cílem je, aby si spolupracovníci mezi sebou mohli nabídnout věci k prodeji nebo k přenechání zdarma. Aplikace nebude řešit samotnou platbu. Pomůže hlavně se zveřejněním nabídky a předáním kontaktu.
+
+Na konci by vaše aplikace měla umět aspoň toto:
+
+- zobrazit seznam nabídek,
+- zobrazit detail nabídky,
+- přidat novou nabídku,
+- zobrazit kategorii nabídky,
+- změnit stav nabídky.
+
+Na práci máte 2 týdny. První týden je hlavně o spuštění projektu a vytvoření první funkční části. Druhý týden je o dokončení povinných bodů a případných vylepšeních.
+
+```mermaid
+timeline
+  title Plan praxe na 2 tydny
+  section Prvni tyden
+    Den 1 : Priprava prostredi : Spusteni projektu
+    Zbytek tydne : Navrh dat : Seznam nabidek : Detail nabidky
+  section Druhy tyden
+    Zacatek : Formular : Kategorie : Stav nabidky
+    Konec : Kontrola aplikace : Vzhled : Volitelna rozsireni
+```
+
+Podrobné zadání najdete níž v sekci [9. Zadani praxe](#9-zadani-praxe).
 
 <a id="1-nainstalujte-si-nastroje"></a>
 ## 1. Nainstalujte si nastroje
@@ -146,6 +178,12 @@ code .
 
 Pokud nefunguje, otevřete VS Code ručně a zvolte `File -> Open Folder...`.
 
+Když je vše v pořádku:
+
+- v PowerShellu jste ve složce `blum-next-app-template`,
+- ve VS Code vidíte složky `src`, `messages` a `public`,
+- můžete pokračovat dál ke spuštění projektu.
+
 <a id="4-spustte-projekt-poprve"></a>
 ## 4. Spustte projekt poprve
 
@@ -175,6 +213,14 @@ flowchart LR
 
 Když všechno funguje, uvidíte první verzi aplikace.
 
+### Jak poznate, ze jste udelali vse spravne
+
+- v terminálu nevidíte červenou chybu, která by běh zastavila,
+- v prohlížeči se otevře aplikace místo chybové stránky,
+- po uložení změny v souboru se stránka často sama obnoví.
+
+Pokud tohle nevidíte, přeskočte do sekce [8. Kdyz neco nefunguje](#8-kdyz-neco-nefunguje).
+
 <a id="5-jak-se-vyznat-v-projektu"></a>
 ## 5. Jak se vyznat v projektu
 
@@ -189,6 +235,23 @@ messages/      texty aplikace
 public/        obrazky a dalsi verejne soubory
 ```
 
+### Kde zacit s jednoduchou zmenou
+
+- když chcete změnit stránku, začněte ve `src/app/`,
+- když chcete změnit text, hledejte nejdřív ve stránce a pak v `messages/`,
+- když chcete přidat obrázek, začněte ve složce `public/`,
+- když chcete udělat část obrazovky, která se má opakovat, dívejte se do `src/components/`.
+
+### Ceho se zatim nemusite dotykat
+
+Pokud jen spouštíte projekt a děláte první malé změny, zatím nemusíte upravovat:
+
+- konfigurační soubory v rootu projektu,
+- databázové migrace,
+- části kódu, kterým zatím nerozumíte.
+
+To není chyba. Na začátku je správně držet se jednoduchých změn.
+
 ### Tri soubory, ktere budete potkavat nejcasteji
 
 - `page.tsx` znamená stránku,
@@ -198,6 +261,19 @@ public/        obrazky a dalsi verejne soubory
 ### Jedna specialni slozka
 
 V projektu už teď uvidíte složku [`src/app/[locale]`](src/app/%5Blocale%5D). To jen znamená, že část adresy v prohlížeči se mění podle jazyka. Proto vidíte adresu jako `/cs`.
+
+### Jak zmenit text a preklad
+
+Některé texty najdete přímo ve stránce. Jiné texty jsou uložené zvlášť ve složce [`messages`](messages).
+
+To pro vás znamená:
+
+- když text najdete přímo v `page.tsx`, upravíte ho tam,
+- když ho tam nenajdete, podívejte se do [`messages/cs.json`](messages/cs.json),
+- `/cs` v adrese znamená českou verzi stránky,
+- když přidáte nový text, je dobré myslet i na to, že může být potřeba jako překlad.
+
+Pro začátek si stačí zapamatovat jen toto: text nemusí být vždy napsaný přímo ve stránce.
 
 ### Jak projekt funguje jako celek
 
@@ -249,7 +325,42 @@ http://localhost:3000/cs/moje-prvni-stranka
 
 Pokud stránku vidíte, udělali jste první vlastní změnu správně.
 
-### Co budete pouzivat pozdeji
+### Jak upravim existujici stranku
+
+Když nechcete vytvářet novou stránku, můžete upravit už existující soubor [`src/app/[locale]/page.tsx`](src/app/%5Blocale%5D/page.tsx).
+
+To je často nejrychlejší způsob, jak si něco bezpečně vyzkoušet.
+
+Kontrolní bod:
+
+- uložíte soubor,
+- obnovíte stránku `/cs`,
+- uvidíte změněný text nebo jiný obsah.
+
+### Jak pridam cast obrazovky
+
+Když chcete něco používat na více místech, patří to obvykle do složky [`src/components`](src/components).
+
+Pro začátek vám stačí vědět toto:
+
+- stránka je místo, kde skládáte obsah dohromady,
+- komponenta je menší část obrazovky, kterou můžete použít znovu.
+
+Nemusíte to hned umět napsat od nuly. Důležité je vědět, kam taková změna patří.
+
+### Jak pridam obrazek
+
+Obrázek patří do složky [`public`](public).
+
+Pak ho stránka může načíst přes cestu jako:
+
+```text
+/muj-obrazek.png
+```
+
+To je dobrý začátek, když chcete do projektu přidat logo, fotku nebo ikonku.
+
+### Volitelne na pozdeji
 
 Nemusíte to dělat hned teď, ale brzo se vám budou hodit i tyto tři vzory.
 
@@ -306,7 +417,7 @@ flowchart LR
     B --> C[git checkout -b moje-zmena]
     C --> D[Upravit soubory]
     D --> E[git add .]
-  E --> F[git commit]
+    E --> F[git commit]
     F --> G[git push -u origin moje-zmena]
     G --> H[Pull request na GitHubu]
 ```
@@ -322,10 +433,29 @@ git push -u origin moje-prvni-zmena
 
 Pak na GitHubu otevřete pull request ze své větve do `main` ve svém forku.
 
+### Jak poznate, ze se zmena ulozila na GitHub
+
+- po `git push` nevidíte červenou chybu,
+- na GitHubu vidíte svou větev nebo nový commit,
+- v pull requestu vidíte změny, které jste udělali.
+
+### Co obvykle odevzdavate
+
+Na konci praxe obvykle odevzdáte:
+
+- odkaz na váš fork nebo pull request,
+- krátký popis toho, co aplikace umí,
+- informaci, které povinné části máte hotové,
+- případně seznam volitelných rozšíření, která jste stihli.
+
+Nejdůležitější je odevzdat to, co je už nahrané na GitHubu, ne jen uložené v počítači.
+
 Projekt před commitem a před pushem automaticky zkontroluje, jestli je kód v pořádku. Pokud se proces zastaví, není to tragédie. Jen je potřeba opravit chybu a zkusit to znovu.
 
 <a id="8-kdyz-neco-nefunguje"></a>
 ## 8. Kdyz neco nefunguje
+
+Chyby jsou normální součást práce. Neznamenají, že jste něco nenávratně pokazili.
 
 ### `node`, `npm` nebo `git` neni rozpoznan jako prikaz
 
@@ -379,8 +509,234 @@ Zkontrolujte:
 - že je ve správné složce,
 - že otevíráte adresu s `/cs/` na začátku.
 
-<a id="9-tahak-pojmu-a-prikazu"></a>
-## 9. Tahak pojmu a prikazu
+### Kdy pozadat o pomoc
+
+Požádejte o pomoc, když:
+
+- jste vyzkoušeli základní kontrolu a stále nevíte, co dál,
+- stejná chyba se opakuje pořád dokola,
+- nejste si jistí, jestli opravujete správnou věc.
+
+Když píšete učiteli nebo mentorovi, pošlete:
+
+- co jste chtěli udělat,
+- jaký příkaz jste spustili,
+- co jste čekali, že uvidíte,
+- co se místo toho stalo,
+- ideálně screenshot terminálu nebo obrazovky.
+
+To velmi zrychlí pomoc.
+
+<a id="9-zadani-praxe"></a>
+## 9. Zadani praxe
+
+### Cil projektu
+
+Cílem je vytvořit jednoduchou aplikaci **Bazar**, která umožní spolupracovníkům nabízet mezi sebou věci k prodeji nebo k přenechání zdarma.
+
+Aplikace slouží jen pro zveřejnění nabídky a předání kontaktu. Platba nebude součástí aplikace. Uživatelé si ji vyřeší mezi sebou.
+
+### Povinna cast
+
+#### 1. Seznam nabidek
+
+Vytvořte stránku se seznamem bazarových nabídek.
+
+Každá nabídka v seznamu bude obsahovat:
+
+- název věci,
+- krátký popis,
+- cenu nebo informaci, že je věc zdarma,
+- kategorii,
+- stav nabídky.
+
+Stav nabídky může být například:
+
+- dostupné,
+- rezervováno,
+- prodáno nebo předáno.
+
+#### 2. Detail nabidky
+
+Po kliknutí na nabídku se zobrazí detail nabídky.
+
+Detail bude obsahovat:
+
+- název věci,
+- delší popis,
+- cenu nebo informaci `zdarma`,
+- kategorii,
+- kontakt na nabízejícího,
+- stav nabídky.
+
+#### 3. Pridani nove nabidky
+
+Vytvořte formulář pro přidání nové nabídky.
+
+Formulář bude obsahovat:
+
+- název věci,
+- popis,
+- cenu,
+- možnost označit nabídku jako zdarma,
+- kategorii,
+- kontakt na nabízejícího.
+
+Po odeslání formuláře se nová nabídka zobrazí v seznamu.
+
+#### 4. Kategorie nabidek
+
+Nabídky rozdělte do několika základních kategorií.
+
+Doporučené kategorie:
+
+- nábytek,
+- dětské věci,
+- oblečení,
+- elektronika,
+- knihy,
+- ostatní.
+
+Kategorie musí být viditelná v seznamu i v detailu nabídky.
+
+#### 5. Zmena stavu nabidky
+
+U nabídky musí být možné změnit její stav.
+
+Minimálně bude možné rozlišit:
+
+- dostupné,
+- rezervováno,
+- prodáno nebo předáno.
+
+Tato část může být řešena jednoduše, například tlačítkem nebo výběrem ze seznamu.
+
+### Volitelna rozsireni
+
+Volitelné body jsou pro studenty, kteří dokončí povinnou část dříve nebo si chtějí vyzkoušet něco navíc.
+
+#### 1. Vyhledavani
+
+Přidejte vyhledávací pole, které umožní hledat nabídky podle názvu nebo popisu.
+
+#### 2. Filtrovani nabidek
+
+Přidejte možnost filtrovat nabídky podle:
+
+- kategorie,
+- stavu nabídky,
+- toho, zda je nabídka zdarma.
+
+#### 3. Obrazek nabidky
+
+Umožněte k nabídce přidat obrázek.
+
+Jednodušší varianta:
+
+- použít připravené ilustrační obrázky,
+- nebo zadat URL obrázku.
+
+Pokročilejší varianta:
+
+- umožnit nahrání obrázku z počítače.
+
+#### 4. QR platba
+
+U placené nabídky zobrazte možnost QR platby.
+
+Aplikace nemusí skutečně zpracovávat platbu. Stačí například:
+
+- zobrazit ukázkový QR kód,
+- připravit místo, kde by QR kód byl,
+- zobrazit informaci, že platbu si uživatelé řeší mezi sebou.
+
+#### 5. Prihlaseni pres Google
+
+Pokud budete chtít vyzkoušet pokročilejší rozšíření, můžete přidat přihlášení přes Google.
+
+Po přihlášení může aplikace například:
+
+- zobrazovat jméno přihlášeného uživatele,
+- automaticky předvyplnit kontakt u nové nabídky,
+- umožnit úpravu pouze vlastních nabídek,
+- skrýt formulář pro nepřihlášené uživatele.
+
+Tato část není povinná.
+
+#### 6. Uprava nebo smazani vlastni nabidky
+
+Přidejte možnost upravit nebo smazat již vytvořenou nabídku.
+
+Jednodušší varianta:
+
+- úpravu a smazání může provést kdokoliv.
+
+Pokročilejší varianta:
+
+- úpravu a smazání může provést pouze autor nabídky po přihlášení.
+
+### Minimum pro uspesne splneni
+
+Pro splnění by aplikace měla zvládnout:
+
+- zobrazit seznam nabídek,
+- zobrazit detail nabídky,
+- přidat novou nabídku,
+- zobrazit kategorii nabídky,
+- měnit stav nabídky.
+
+### Doporuceny postup prace
+
+#### Prvni tyden
+
+První týden je určený pro seznámení s projektem a vytvoření základní funkční části aplikace.
+
+Doporučený postup:
+
+1. První den projděte kroky 1 až 6 v této příručce.
+2. Připravte si jednoduchou strukturu jedné nabídky.
+3. Vytvořte několik ukázkových nabídek, na kterých budete aplikaci zkoušet.
+4. Vytvořte stránku se seznamem nabídek.
+5. Přidejte detail nabídky.
+
+Na konci prvního týdne by aplikace měla umět zobrazit seznam nabídek a detail vybrané nabídky.
+
+#### Druhy tyden
+
+Druhý týden je určený pro dokončení povinných částí, úpravu vzhledu a případná volitelná rozšíření.
+
+Doporučený postup:
+
+1. Vytvořte formulář pro přidání nabídky.
+2. Doplňte kategorii nabídky.
+3. Přidejte možnost změnit stav nabídky.
+4. Ověřte základní scénář: seznam, detail, přidání nové nabídky, změna stavu.
+5. Upravte vzhled aplikace, aby byla přehledná.
+6. Pokud stíháte, pokračujte volitelnými rozšířeními.
+
+### Co se bude hodnotit
+
+Hodnotit se bude hlavně:
+
+- splnění povinných bodů,
+- funkčnost aplikace,
+- jednoduché a srozumitelné ovládání,
+- přehlednost kódu,
+- schopnost vysvětlit vlastní řešení.
+
+Nejde o vytvoření dokonalého produktu. Důležité je pochopit základní principy a dokončit menší funkční celek.
+
+### Vystup na konci praxe
+
+Na konci praxe student odevzdá:
+
+- funkční aplikaci,
+- krátký popis toho, co aplikace umí,
+- informaci, které povinné části jsou hotové,
+- případně seznam volitelných rozšíření, která se podařilo dokončit.
+
+<a id="10-tahak-pojmu-a-prikazu"></a>
+## 10. Tahak pojmu a prikazu
 
 ### Kratky slovnicek
 

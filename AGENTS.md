@@ -27,3 +27,14 @@ Use `npm` only. Do not use `pnpm`, `yarn`, or `bun`.
 ```ts
 import * as z from "zod";
 ```
+
+## README Rules
+
+- Keep `README.md` in Czech.
+- Write for high-school students with no prior experience.
+- Use short sentences, bullets, and step-by-step instructions.
+- Explain a new term immediately, or avoid it.
+- Assume Windows, PowerShell, VS Code, Git, Node.js, and npm.
+- Prefer practical examples over theory.
+- Mention only tools and concepts students need right now.
+- Use Mermaid diagrams when they explain something faster than text.

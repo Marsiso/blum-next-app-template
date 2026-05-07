@@ -1,4 +1,9 @@
 {
-  "recommendations": ["biomejs.biome", "editorconfig.editorconfig", "bradlc.vscode-tailwindcss"],
+  "recommendations": [
+    "biomejs.biome",
+    "editorconfig.editorconfig",
+    "bradlc.vscode-tailwindcss",
+    "mermaidchart.vscode-mermaid-chart"
+  ],
   "unwantedRecommendations": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode", "stylelint.vscode-stylelint"]
 }

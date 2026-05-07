@@ -1,417 +1,277 @@
 # Blum Next App Template
 
-Tento repozitář je výchozí šablona pro zadání, které budete v dalších fázích rozvíjet do vlastního projektu. Cílem této příručky není vysvětlit úplně všechno do hloubky, ale dát vám pevný start: jak projekt spustit, jak se v něm orientovat, jak pracovat s Gitem a GitHubem a jak v Next.js App Routeru přidávat další části aplikace.
+Tento projekt je připravený základ webové aplikace. Nemusíte teď rozumět všem technickým názvům. Pro začátek stačí, když podle kroků níže zvládnete nainstalovat nástroje, projekt spustit, udělat první malou změnu a uložit ji přes Git.
 
-Šablona už obsahuje:
+> Všechny příkazy v této příručce jsou psané pro Windows PowerShell.
 
-- základ aplikace v Next.js 16 s App Routerem,
-- TypeScript ve strict režimu,
-- formátování a linting přes Biome,
-- Git hooky přes Husky,
-- lokalizaci přes next-intl,
-- databázi SQLite a ORM Drizzle,
-- klientské načítání dat přes React Query,
-- UI knihovnu Mantine.
+<a id="obsah"></a>
+## Obsah
 
-Naopak ještě neobsahuje vaše konkrétní zadání. To znamená, že budete postupně přidávat vlastní stránky, endpointy, datové modely i UI.
+- [Co vas ceka](#co-vas-ceka)
+- [1. Nainstalujte si nastroje](#1-nainstalujte-si-nastroje)
+- [2. Pripravte si Visual Studio Code](#2-pripravte-si-visual-studio-code)
+- [3. Ziskejte vlastni kopii projektu](#3-ziskejte-vlastni-kopii-projektu)
+- [4. Spustte projekt poprve](#4-spustte-projekt-poprve)
+- [5. Jak se vyznat v projektu](#5-jak-se-vyznat-v-projektu)
+- [6. Udelejte prvni malou zmenu](#6-udelejte-prvni-malou-zmenu)
+- [7. Git a GitHub bez stresu](#7-git-a-github-bez-stresu)
+- [8. Kdyz neco nefunguje](#8-kdyz-neco-nefunguje)
+- [9. Tahak pojmu a prikazu](#9-tahak-pojmu-a-prikazu)
 
-## 1. Co si připravit
+<a id="co-vas-ceka"></a>
+## Co vas ceka
 
-Než začnete, mějte nainstalované:
+V této fázi budete dělat hlavně tyto věci:
 
-- Git,
-- účet na GitHubu,
-- Node.js s npm,
-- editor, ideálně VS Code.
+1. nainstalujete si Visual Studio Code, Git a Node.js,
+2. otevřete projekt ve VS Code,
+3. spustíte aplikaci v prohlížeči,
+4. vytvoříte první vlastní stránku,
+5. uložíte změny přes Git a GitHub.
 
-Repozitář doporučeně otevřete ve VS Code. V projektu už je připravené nastavení pro Biome ve [`.vscode/settings.json`](.vscode/settings.json) a doporučená rozšíření v [`.vscode/extensions.json`](.vscode/extensions.json).
+Projekt už v sobě má připravenou stránku, serverovou část i databázi. Vy na to budete postupně navazovat.
 
-## 2. Jak získat vlastní kopii projektu
-
-Původní šablona bude pro vás pouze ke čtení, takže budete pracovat přes vlastní fork.
-
-### Doporučený postup
-
-1. Na GitHubu klikněte na `Fork` a vytvořte si vlastní kopii repozitáře.
-2. Naklonujte si svůj fork do počítače.
-3. Volitelně si přidejte původní repozitář jako `upstream`, abyste mohli přebírat nové změny ze šablony.
-
-```bash
-git clone https://github.com/YOUR-USERNAME/blum-next-app-template.git
-cd blum-next-app-template
-git remote add upstream https://github.com/Marsiso/blum-next-app-template.git
-git remote -v
+```mermaid
+flowchart LR
+    A[Pripravit nastroje] --> B[Otevrit projekt]
+    B --> C[Spustit aplikaci]
+    C --> D[Udelat prvni zmenu]
+    D --> E[Ulozit zmenu pres Git]
 ```
 
-Co to znamená:
+<a id="1-nainstalujte-si-nastroje"></a>
+## 1. Nainstalujte si nastroje
 
-- `origin` je váš fork,
-- `upstream` je původní šablona,
-- změny budete pushovat do svého forku,
-- pro jednotlivé úkoly budete vytvářet vlastní větve.
+Budete potřebovat jen čtyři věci:
 
-## 3. První spuštění projektu
+- Windows,
+- PowerShell,
+- Visual Studio Code,
+- Git,
+- Node.js a npm.
 
-Po naklonování projektu spusťte:
+### Visual Studio Code
 
-```bash
+1. Otevřete <https://code.visualstudio.com/download>.
+2. Stáhněte si Windows instalátor.
+3. Spusťte instalaci.
+4. Po instalaci zavřete a znovu otevřete PowerShell.
+
+Ověření:
+
+```powershell
+code --version
+```
+
+Pokud příkaz `code` nefunguje, nevadí. VS Code můžete otevřít i přes nabídku Start nebo přes `File -> Open Folder...`.
+
+### Git
+
+1. Otevřete <https://git-scm.com/download/win>.
+2. Stáhněte a nainstalujte Git pro Windows.
+3. Ve většině případů můžete nechat výchozí nastavení instalátoru.
+4. Po instalaci znovu otevřete PowerShell.
+
+Ověření:
+
+```powershell
+git --version
+```
+
+Pak si nastavte jméno a e-mail, které se budou zapisovat k vašim commitům:
+
+```powershell
+git config --global user.name "Jan Novak"
+git config --global user.email "jan.novak@example.com"
+```
+
+Tip: ideálně použijte stejný e-mail jako na GitHubu.
+
+### Node.js a npm
+
+1. Otevřete <https://nodejs.org/en/download>.
+2. Stáhněte si Windows Installer (.msi) pro LTS verzi.
+3. Dokončete instalaci.
+4. Zavřete a znovu otevřete PowerShell.
+
+Ověření:
+
+```powershell
+node -v
+npm -v
+```
+
+Pokud některý příkaz není rozpoznán, nejčastěji pomůže zavřít PowerShell a otevřít ho znovu. Když to nepomůže, instalace se pravděpodobně nedokončila správně.
+
+<a id="2-pripravte-si-visual-studio-code"></a>
+## 2. Pripravte si Visual Studio Code
+
+Jakmile máte VS Code nainstalované, udělejte toto:
+
+1. Otevřete projektovou složku ve VS Code.
+2. Otevřete integrovaný terminál přes `Terminal -> New Terminal`.
+3. Zkontrolujte, že v terminálu běží PowerShell.
+4. Nainstalujte doporučená rozšíření.
+
+V projektu už je připravený seznam doporučených rozšíření v [`.vscode/extensions.json`](.vscode/extensions.json).
+
+Nejdůležitější jsou:
+
+- `Biome` pro kontrolu a úpravu kódu,
+- `EditorConfig` pro stejné formátování u všech studentů,
+- `Tailwind CSS IntelliSense` pro nápovědu ve stylech,
+- `Mermaid Chart` pro zobrazení diagramů v Markdown dokumentech.
+
+Pokud v Markdown preview neuvidíte diagramy, nejdřív zkontrolujte, že máte nainstalované rozšíření `Mermaid Chart`.
+
+<a id="3-ziskejte-vlastni-kopii-projektu"></a>
+## 3. Ziskejte vlastni kopii projektu
+
+Budete pracovat ve svém forku. To znamená, že si na GitHubu vytvoříte vlastní kopii šablony a budete měnit právě tu.
+
+1. Na GitHubu klikněte na `Fork`.
+2. Otevřete PowerShell.
+3. Naklonujte si svůj fork.
+
+```powershell
+git clone https://github.com/YOUR-USERNAME/blum-next-app-template.git
+cd blum-next-app-template
+```
+
+Pokud funguje příkaz `code`, můžete projekt rovnou otevřít takto:
+
+```powershell
+code .
+```
+
+Pokud nefunguje, otevřete VS Code ručně a zvolte `File -> Open Folder...`.
+
+<a id="4-spustte-projekt-poprve"></a>
+## 4. Spustte projekt poprve
+
+V otevřeném projektu spusťte v PowerShellu tyto příkazy:
+
+```powershell
 npm install
 npm run db:migrate
 npm run dev
 ```
 
-Po úspěšném startu otevřete v prohlížeči adresu `http://localhost:3000`.
+Pak otevřete prohlížeč na adrese `http://localhost:3000`.
 
-Co jednotlivé příkazy dělají:
+Co tyto příkazy dělají:
 
-- `npm install` nainstaluje závislosti z [`package.json`](package.json),
-- `npm run db:migrate` aplikuje databázové migrace definované přes Drizzle,
-- `npm run dev` spustí vývojový Next.js server.
+- `npm install` stáhne knihovny, které projekt potřebuje,
+- `npm run db:migrate` připraví lokální databázi,
+- `npm run dev` spustí vývojový server.
 
-### Proč je potřeba migrace databáze
-
-Šablona používá lokální SQLite databázi v souboru `sqlite.db`. Struktura databáze vzniká z migrací ve složce [`src/db/migrations`](src/db/migrations). Už teď tam najdete například:
-
-- [`src/db/migrations/0000_create-system-setting-table.sql`](src/db/migrations/0000_create-system-setting-table.sql),
-- [`src/db/migrations/0001_seed-is-maintenance-system-setting.sql`](src/db/migrations/0001_seed-is-maintenance-system-setting.sql).
-
-První migrace vytvoří tabulku a druhá do ní vloží ukázková data pro maintenance mód.
-
-## 4. Běžný pracovní postup
-
-V běžné práci se budete pohybovat přibližně takto:
-
-1. stáhnete si novinky ze šablony,
-2. vytvoříte novou větev,
-3. provedete změny,
-4. otestujete je lokálně,
-5. vytvoříte commit,
-6. pošlete větev do svého forku,
-7. otevřete pull request do své hlavní větve ve vlastním forku.
-
-Příklad:
-
-```bash
-git checkout main
-git pull origin main
-git checkout -b feature/homepage-cards
+```mermaid
+flowchart LR
+    A[Otevri PowerShell ve slozce projektu] --> B[npm install]
+    B --> C[npm run db:migrate]
+    C --> D[npm run dev]
+    D --> E[Otevri http://localhost:3000]
 ```
 
-Po dokončení práce:
+Když všechno funguje, uvidíte první verzi aplikace.
 
-```bash
-git status
-git add .
-git commit -m "Add homepage cards"
-git push -u origin feature/homepage-cards
-```
+<a id="5-jak-se-vyznat-v-projektu"></a>
+## 5. Jak se vyznat v projektu
 
-Pak na GitHubu otevřete pull request z větve `feature/homepage-cards` do větve `main` ve svém vlastním forku.
-
-### Jak přebrat změny z původní šablony
-
-Pokud autor šablony zveřejní novou verzi, můžete si ji stáhnout takto:
-
-```bash
-git checkout main
-git fetch upstream
-git merge upstream/main
-git push origin main
-```
-
-V projektu je navíc připravený hook [`.husky/post-merge`](.husky/post-merge), který po mergi umí spustit `npm i`, pokud se změnil `package-lock.json`.
-
-## 5. Skripty v package.json
-
-Nejdůležitější skripty najdete v [`package.json`](package.json):
-
-```json
-{
-  "dev": "next dev",
-  "build": "next build",
-  "start": "next start",
-  "lint": "biome check",
-  "format": "biome format --write",
-  "ts": "tsc --noEmit",
-  "db:generate": "drizzle-kit generate",
-  "db:migrate": "drizzle-kit migrate",
-  "db:push": "drizzle-kit push",
-  "db:studio": "drizzle-kit studio"
-}
-```
-
-Prakticky:
-
-- `npm run dev` používáte při vývoji,
-- `npm run ts` kontroluje TypeScript,
-- `npm run lint` kontroluje styl, lint a organizaci importů přes Biome,
-- `npm run format` zapisuje formátování do souborů,
-- `npm run build` ověří, že aplikace jde sestavit pro produkci,
-- `npm run db:generate` vytvoří novou migraci po změně schématu,
-- `npm run db:migrate` spustí migrace,
-- `npm run db:studio` otevře Drizzle Studio nad databází.
-
-## 6. Proč vám někdy nejde commit nebo push
-
-Repozitář používá Husky, tedy Git hooky. Jsou to skripty, které se spustí automaticky při určitých Git akcích.
-
-V tomto projektu platí:
-
-- [`.husky/pre-commit`](.husky/pre-commit) spouští `npm run ts && npm run lint`,
-- [`.husky/pre-push`](.husky/pre-push) spouští `npm run ts && npm run lint && npm run build`.
-
-To znamená:
-
-- pokud máte TypeScript chybu, commit se zastaví,
-- pokud máte špatně naformátovaný kód, commit se zastaví,
-- pokud se aplikace nesestaví, push se zastaví.
-
-Není to chyba GitHubu ani Git-u. Je to ochrana kvality kódu.
-
-## 7. Technologie použité v šabloně
-
-### Next.js 16
-
-Hlavní framework aplikace. Používá App Router a souborové routování. Konfigurace je v [`next.config.ts`](next.config.ts).
-
-### TypeScript
-
-Projekt běží ve strict režimu, viz [`tsconfig.json`](tsconfig.json). To znamená, že vám TypeScript bude hlídat i chyby, které by v čistém JavaScriptu snadno prošly.
-
-### Biome
-
-Biome nahrazuje kombinaci formatteru a linteru. Konfigurace je v [`biome.json`](biome.json).
-
-### next-intl
-
-Knihovna pro lokalizaci. Definice locales je v [`src/i18n/routing.ts`](src/i18n/routing.ts), načítání překladů v [`src/i18n/request.ts`](src/i18n/request.ts) a české texty v [`messages/cs.json`](messages/cs.json).
-
-### Drizzle ORM + SQLite
-
-Databázová vrstva. Připojení je v [`src/db/index.ts`](src/db/index.ts), schémata v [`src/db/schemas`](src/db/schemas) a nastavení migrací v [`drizzle.config.ts`](drizzle.config.ts).
-
-### React Query
-
-Používá se pro klientské načítání dat a cachování. Uvidíte ho například v [`src/hooks/useSystemSettings.ts`](src/hooks/useSystemSettings.ts) a v [`src/components/infrastructure/Providers.tsx`](src/components/infrastructure/Providers.tsx).
-
-### Mantine
-
-UI knihovna pro komponenty a layout. Používá se například v [`src/components/layout/PageLayout.tsx`](src/components/layout/PageLayout.tsx) a [`src/components/infrastructure/MaintenanceModal.tsx`](src/components/infrastructure/MaintenanceModal.tsx).
-
-## 8. Jak je projekt uspořádaný
-
-Zjednodušený pohled na strukturu:
+Na začátek vám stačí znát jen několik složek:
 
 ```text
 src/
-  app/           routy, layouty, stránky, API endpointy
-  components/    znovupoužitelné React komponenty
-  db/            databáze, schémata, migrace
-  helpers/       pomocné funkce
-  hooks/         vlastní React hooky
-  i18n/          konfigurace lokalizace
-  types/         sdílené typy a konstanty
-messages/        překlady
-public/          veřejné statické soubory
+  app/         stranky a serverove endpointy
+  components/  znovupouzitelne casti obrazovky
+  db/          databaze a migrace
+messages/      texty aplikace
+public/        obrazky a dalsi verejne soubory
 ```
 
-Root projektu pak obsahuje hlavně konfigurační soubory jako [`package.json`](package.json), [`biome.json`](biome.json), [`tsconfig.json`](tsconfig.json), [`next.config.ts`](next.config.ts) nebo [`drizzle.config.ts`](drizzle.config.ts).
+### Tri soubory, ktere budete potkavat nejcasteji
 
-## 9. Základy Next.js App Routeru
+- `page.tsx` znamená stránku,
+- `layout.tsx` znamená společný obal pro více stránek,
+- `route.ts` znamená serverový endpoint.
 
-Next.js App Router používá konvence názvů souborů. Nemusíte ručně psát router jako v některých jiných frameworcích, protože routy vznikají ze složek a názvů souborů.
+### Jedna specialni slozka
 
-Nejdůležitější konvence:
+V projektu už teď uvidíte složku [`src/app/[locale]`](src/app/%5Blocale%5D). To jen znamená, že část adresy v prohlížeči se mění podle jazyka. Proto vidíte adresu jako `/cs`.
 
-- `page.tsx` vystaví stránku,
-- `layout.tsx` obalí podřízené stránky společným rozvržením,
-- `route.ts` vystaví endpoint,
-- složka jako `[locale]` nebo `[id]` znamená dynamický segment URL.
+### Jak projekt funguje jako celek
 
-### Co v šabloně najdete už teď
+V šabloně už je jedna hotová cesta od dat až po obrazovku. Nemusíte znát každý detail. Stačí si zapamatovat směr:
 
-#### Root route
-
-Soubor [`src/app/page.tsx`](src/app/page.tsx) neobsahuje běžnou stránku, ale přesměrování na výchozí locale:
-
-```tsx
-import { redirect } from "next/navigation";
-import { routing } from "@/i18n/routing";
-
-export default function RootPage() {
-  redirect(routing.defaultLocale);
-}
+```mermaid
+flowchart LR
+    A[Databaze sqlite.db] --> B[Serverovy endpoint route.ts]
+    B --> C[Hook useSystemSettings]
+    C --> D[Komponenta na strance]
 ```
 
-To znamená, že při otevření `/` skončíte na `/cs`.
+V tomto projektu ji najdete v těchto souborech:
 
-#### Locale layout
+- [`src/app/api/system-settings/route.ts`](src/app/api/system-settings/route.ts),
+- [`src/hooks/useSystemSettings.ts`](src/hooks/useSystemSettings.ts),
+- [`src/components/infrastructure/MaintenanceModal.tsx`](src/components/infrastructure/MaintenanceModal.tsx).
 
-Soubor [`src/app/[locale]/layout.tsx`](src/app/%5Blocale%5D/layout.tsx) je klíčový. Dělá tři důležité věci:
+To je dobrý první příklad toho, že data nemusí být napsaná přímo ve stránce.
 
-1. přečte `locale` z URL,
-2. ověří, že je locale platné,
-3. obalí aplikaci providery a společným layoutem.
+<a id="6-udelejte-prvni-malou-zmenu"></a>
+## 6. Udelejte prvni malou zmenu
 
-Zjednodušeně:
+První malá změna bude vytvoření vlastní stránky.
 
-```tsx
-export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
-  const { locale } = await params;
+### Krok 1: vytvorte novou slozku a soubor
 
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
-
-  return <PageLayout>{children}</PageLayout>;
-}
-```
-
-Důležitý detail: v novějších verzích Next.js jsou `params` promise, proto v kódu vidíte `await params`.
-
-#### Middleware pro locale routing
-
-Soubor [`src/proxy.ts`](src/proxy.ts) používá `next-intl` middleware. Ten pomáhá správně směrovat locale-aware routy.
-
-#### Stránka s překlady
-
-V [`src/app/[locale]/page.tsx`](src/app/%5Blocale%5D/page.tsx) vidíte použití `getTranslations()` a `generateMetadata()`. Tím se ukazuje, že App Router umí řešit nejen UI, ale i metadata stránky na serveru.
-
-## 10. Praktická exkurze šablonou
-
-Nejlepší způsob, jak pochopit tuto šablonu, je sledovat jednu konkrétní funkci od databáze až po obrazovku. Tady je to maintenance mód.
-
-### Krok 1: databázové schéma
-
-V [`src/db/schemas/system-setting.schema.ts`](src/db/schemas/system-setting.schema.ts) je tabulka `systemSetting`:
-
-```ts
-export const systemSetting = sqliteTable("systemSetting", {
-  name: text().primaryKey(),
-  value: text().notNull(),
-});
-```
-
-Tahle tabulka ukládá jednoduché dvojice `name` -> `value`.
-
-### Krok 2: API endpoint
-
-V [`src/app/api/system-settings/route.ts`](src/app/api/system-settings/route.ts) je endpoint `GET /api/system-settings`.
-
-Ten:
-
-- načte vybraná data z databáze,
-- složí z nich JSON odpověď,
-- vrátí ji klientovi.
-
-To je základní příklad REST endpointu pro čtení dat.
-
-### Krok 3: klientské načtení dat
-
-V [`src/hooks/useSystemSettings.ts`](src/hooks/useSystemSettings.ts) je vlastní hook nad React Query. Ten dělá `fetch("/api/system-settings")`, kontroluje `response.ok` a vrací data do klientské části aplikace.
-
-### Krok 4: použití v UI
-
-V [`src/components/infrastructure/MaintenanceModal.tsx`](src/components/infrastructure/MaintenanceModal.tsx) se tato data použijí k tomu, aby se podle nastavení zobrazil maintenance stav.
-
-Takto vypadá typický tok dat v moderní webové aplikaci:
+Vytvořte tento soubor:
 
 ```text
-SQLite -> Drizzle -> route.ts -> JSON response -> React Query hook -> React komponenta
+src/app/[locale]/moje-prvni-stranka/page.tsx
 ```
 
-## 11. Základy REST architektury
-
-REST je běžný způsob, jak si frontend a backend předávají data přes HTTP.
-
-Základní pojmy:
-
-- `endpoint` je adresa, na kterou klient posílá požadavek,
-- `request` je požadavek klienta,
-- `response` je odpověď serveru,
-- `JSON` je častý formát dat,
-- HTTP metoda říká, co chceme udělat.
-
-Typické HTTP metody:
-
-- `GET` pro čtení dat,
-- `POST` pro vytvoření nových dat,
-- `PUT` nebo `PATCH` pro úpravu,
-- `DELETE` pro smazání.
-
-V této šabloně je zatím ukázaný hlavně `GET`, tedy čtecí scénář. To je v pořádku, protože pro začátek je důležité pochopit samotný tok požadavku a odpovědi.
-
-## 12. Jak přidat novou stránku
-
-Tento projekt používá locale segment `[locale]`, takže většinu běžných stránek budete přidávat pod něj.
-
-Například stránku `O aplikaci` můžete přidat takto:
-
-```text
-src/app/[locale]/about/page.tsx
-```
-
-Ukázkový obsah:
+### Krok 2: vlozte tento kod
 
 ```tsx
-export default function AboutPage() {
-  return <h1>O aplikaci</h1>;
+export default function MojePrvniStrankaPage() {
+  return <h1>Moje prvni stranka</h1>;
 }
 ```
 
-Výsledek:
+### Krok 3: otevrite stranku v prohlizeci
 
-- `/cs/about` zobrazí tuto stránku,
-- nad stránkou se automaticky použije layout z [`src/app/[locale]/layout.tsx`](src/app/%5Blocale%5D/layout.tsx).
+Otevřete adresu:
 
-Poznámka: tento konkrétní soubor zatím v repozitáři není. Je to ilustrační příklad, jak byste takovou stránku přidali.
+```text
+http://localhost:3000/cs/moje-prvni-stranka
+```
 
-## 13. Jak přidat vnořený layout
+Pokud stránku vidíte, udělali jste první vlastní změnu správně.
 
-Pokud chcete, aby skupina stránek sdílela vlastní wrapper navíc, vytvoříte další `layout.tsx` v nižší složce.
+### Co budete pouzivat pozdeji
 
-Například:
+Nemusíte to dělat hned teď, ale brzo se vám budou hodit i tyto tři vzory.
+
+#### Priklad layoutu
 
 ```text
 src/app/[locale]/dashboard/layout.tsx
-src/app/[locale]/dashboard/page.tsx
 ```
-
-Ukázka:
 
 ```tsx
 import type { PropsWithChildren } from "react";
 
 export default function DashboardLayout({ children }: PropsWithChildren) {
-  return (
-    <section>
-      <h1>Dashboard</h1>
-      {children}
-    </section>
-  );
+  return <section>{children}</section>;
 }
 ```
 
-Co se stane:
-
-- nejdřív se použije root layout,
-- potom locale layout,
-- potom dashboard layout,
-- a nakonec konkrétní `page.tsx`.
-
-Právě to je jedna z hlavních výhod App Routeru.
-
-## 14. Jak přidat nový endpoint
-
-Endpoint přidáte souborem `route.ts`.
-
-Například jednoduchý testovací endpoint:
+#### Priklad endpointu
 
 ```text
 src/app/api/ping/route.ts
 ```
-
-Ukázka:
 
 ```ts
 export function GET() {
@@ -419,153 +279,148 @@ export function GET() {
 }
 ```
 
-Po spuštění aplikace by odpovídal na adrese `/api/ping`.
-
-Tohle je dobrý první krok, když si chcete App Router endpointy osahat bez databáze.
-
-## 15. Jak fungují dynamické routy s identifikátorem
-
-Dynamický segment znamená, že část URL není pevná, ale mění se podle hodnoty v adrese.
-
-V šabloně už jeden dynamický segment máte: [`src/app/[locale]/layout.tsx`](src/app/%5Blocale%5D/layout.tsx). Segment `[locale]` odpovídá například hodnotě `cs`.
-
-Stejný princip použijete třeba pro detail studenta podle ID:
+#### Priklad dynamicke adresy s ID
 
 ```text
-src/app/[locale]/students/[id]/page.tsx
+src/app/[locale]/items/[id]/page.tsx
 ```
 
-Ukázka:
-
 ```tsx
-export default async function StudentDetailPage(props: PageProps<"/[locale]/students/[id]">) {
+export default async function ItemPage(props: PageProps<"/[locale]/items/[id]">) {
   const { id } = await props.params;
 
-  return <h1>Detail studenta {id}</h1>;
+  return <h1>Polozka {id}</h1>;
 }
 ```
 
-Příklad adres:
+To znamená, že stejný soubor může obsloužit například `/cs/items/1` i `/cs/items/25`.
 
-- `/cs/students/1`,
-- `/cs/students/25`,
-- `/cs/students/abc`.
+<a id="7-git-a-github-bez-stresu"></a>
+## 7. Git a GitHub bez stresu
 
-Pamatujte, že URL parametr je běžně string. Pokud chcete číslo, musíte si ho sami převést a zkontrolovat.
+Po každé větší změně je dobré ji uložit do vlastní větve.
 
-## 16. Jak funguje lokalizace v této šabloně
+```mermaid
+flowchart LR
+    A[Fork na GitHubu] --> B[git clone]
+    B --> C[git checkout -b moje-zmena]
+    C --> D[Upravit soubory]
+    D --> E[git add .]
+  E --> F[git commit]
+    F --> G[git push -u origin moje-zmena]
+    G --> H[Pull request na GitHubu]
+```
 
-Lokalizace je postavená na `next-intl`.
+Praktický příklad:
 
-Kde co hledat:
+```powershell
+git checkout -b moje-prvni-zmena
+git add .
+git commit -m "Add first page"
+git push -u origin moje-prvni-zmena
+```
 
-- [`src/i18n/routing.ts`](src/i18n/routing.ts) obsahuje seznam povolených locales,
-- [`src/types/locale.ts`](src/types/locale.ts) obsahuje typy pro locale kódy,
-- [`src/helpers/locale.ts`](src/helpers/locale.ts) obsahuje helper pro ověřování locale,
-- [`src/i18n/request.ts`](src/i18n/request.ts) načítá správný soubor s překlady,
-- [`messages/cs.json`](messages/cs.json) obsahuje české texty.
+Pak na GitHubu otevřete pull request ze své větve do `main` ve svém forku.
 
-Pokud budete chtít přidat další jazyk, nestačí vytvořit jen nový JSON soubor. Musíte také rozšířit konfiguraci locales.
+Projekt před commitem a před pushem automaticky zkontroluje, jestli je kód v pořádku. Pokud se proces zastaví, není to tragédie. Jen je potřeba opravit chybu a zkusit to znovu.
 
-## 17. Co sledovat v existujícím kódu jako první
+<a id="8-kdyz-neco-nefunguje"></a>
+## 8. Kdyz neco nefunguje
 
-Pokud jste v Next.js noví, začněte tímto pořadím:
+### `node`, `npm` nebo `git` neni rozpoznan jako prikaz
 
-1. [`src/app/page.tsx`](src/app/page.tsx)
-2. [`src/app/[locale]/layout.tsx`](src/app/%5Blocale%5D/layout.tsx)
-3. [`src/app/[locale]/page.tsx`](src/app/%5Blocale%5D/page.tsx)
-4. [`src/proxy.ts`](src/proxy.ts)
-5. [`src/app/api/system-settings/route.ts`](src/app/api/system-settings/route.ts)
-6. [`src/hooks/useSystemSettings.ts`](src/hooks/useSystemSettings.ts)
-7. [`src/db/schemas/system-setting.schema.ts`](src/db/schemas/system-setting.schema.ts)
+1. Zavřete PowerShell.
+2. Otevřete ho znovu.
+3. Zkuste příkaz ještě jednou.
 
-Tohle pořadí vám dá dobrý přehled o tom:
+Když to nepomůže, instalace nástroje pravděpodobně neproběhla správně.
 
-- jak se skládá routování,
-- kde vzniká UI,
-- kde běží serverová logika,
-- kde se napojují data.
+### `code` neni rozpoznan jako prikaz
 
-## 18. Nejčastější začátečnické chyby
+Otevřete VS Code přes nabídku Start a použijte `File -> Open Folder...`.
 
-### Commit neprojde
+### `npm install` skonci chybou
 
-Nejčastější příčina: neprojde `npm run ts` nebo `npm run lint`.
+Zkontrolujte nejdřív:
 
-Řešení:
+```powershell
+node -v
+npm -v
+```
 
-```bash
+Pokud tyto příkazy fungují, zavřete terminál a zkuste `npm install` znovu.
+
+### Port 3000 je obsazeny
+
+Next.js obvykle nabídne jiný port. Když se vás terminál zeptá, jestli chcete použít jiný port, potvrďte to.
+
+### Commit se zastavi
+
+Spusťte:
+
+```powershell
 npm run ts
 npm run lint
 ```
 
-Podívejte se na chybu a opravte ji dřív, než commit zopakujete.
+### Push se zastavi
 
-### Push neprojde
+Spusťte:
 
-Nejčastější příčina: neprojde `npm run build`.
-
-Řešení:
-
-```bash
+```powershell
 npm run build
 ```
 
-### Endpoint vrací chybu
+### Nova stranka se nezobrazuje
 
 Zkontrolujte:
 
-- jestli běží aplikace,
-- jestli jste spustili `npm run db:migrate`,
-- jestli cesta endpointu odpovídá umístění souboru `route.ts`.
+- že se soubor opravdu jmenuje `page.tsx`,
+- že je ve správné složce,
+- že otevíráte adresu s `/cs/` na začátku.
 
-### Překlady se nenačítají
+<a id="9-tahak-pojmu-a-prikazu"></a>
+## 9. Tahak pojmu a prikazu
 
-Zkontrolujte:
+### Kratky slovnicek
 
-- jestli je locale v [`src/i18n/routing.ts`](src/i18n/routing.ts),
-- jestli existuje odpovídající soubor v [`messages`](messages),
-- jestli používáte správný klíč z JSON souboru.
+- `repozitář`: složka projektu sledovaná Gitem,
+- `fork`: vaše vlastní kopie repozitáře na GitHubu,
+- `clone`: stažení repozitáře do počítače,
+- `branch`: větev, tedy oddělená pracovní linka pro změny,
+- `commit`: uložený bod v historii změn,
+- `stránka`: soubor `page.tsx`, který něco zobrazí v prohlížeči,
+- `endpoint`: soubor `route.ts`, který vrací data.
 
-## 19. Co si z této šablony odnést
+### Tahak prikazu
 
-Pokud si máte z prvního týdne odnést jen několik hlavních bodů, jsou to tyto:
+```powershell
+git --version
+node -v
+npm -v
 
-1. Git slouží k verzování a GitHub ke spolupráci nad repozitářem.
-2. V Next.js App Routeru vznikají routy ze složek a speciálních názvů souborů.
-3. `page.tsx` dělá stránku, `layout.tsx` sdílí UI a `route.ts` dělá endpoint.
-4. Dynamické segmenty jako `[locale]` nebo `[id]` čtou hodnotu z URL.
-5. Data často tečou ve směru databáze -> endpoint -> hook -> komponenta.
-6. TypeScript, Biome a Husky nejsou překážka, ale ochrana proti chybám.
+git clone https://github.com/YOUR-USERNAME/blum-next-app-template.git
+cd blum-next-app-template
+code .
 
-## 20. Doporučené oficiální dokumentace
-
-Neučte se vše zpaměti. Naučte se hledat správné zdroje.
-
-- Next.js Project Structure: <https://nextjs.org/docs/app/getting-started/project-structure>
-- Next.js Route Handlers: <https://nextjs.org/docs/app/api-reference/file-conventions/route>
-- Next.js Dynamic Routes: <https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes>
-- GitHub Docs - About Git: <https://docs.github.com/en/get-started/using-git/about-git>
-- GitHub Docs - GitHub flow: <https://docs.github.com/en/get-started/using-github/github-flow>
-- Drizzle ORM Overview: <https://orm.drizzle.team/docs/overview>
-- Biome Getting Started: <https://biomejs.dev/guides/getting-started/>
-
-## 21. Krátký tahák příkazů
-
-```bash
 npm install
 npm run db:migrate
 npm run dev
 
-npm run ts
-npm run lint
-npm run format
-npm run build
-
-git checkout -b feature/my-change
+git checkout -b moje-zmena
 git add .
-git commit -m "Describe change"
-git push -u origin feature/my-change
+git commit -m "Popis zmeny"
+git push -u origin moje-zmena
 ```
 
-Tohle README berte jako startovní mapu. Až budete pokračovat v zadání, budete se do něj vracet hlavně ve chvílích, kdy si budete potřebovat ujasnit, kam patří nová stránka, jak vytvořit endpoint nebo proč Git zastavil commit.
+### Kde hledat dal
+
+- VS Code pro Windows: <https://code.visualstudio.com/docs/setup/windows>
+- Git setup: <https://docs.github.com/en/get-started/git-basics/set-up-git>
+- Node.js download: <https://nodejs.org/en/download>
+- Struktura projektu v Next.js: <https://nextjs.org/docs/app/getting-started/project-structure>
+- Route handlers v Next.js: <https://nextjs.org/docs/app/api-reference/file-conventions/route>
+- Dynamické adresy v Next.js: <https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes>
+- Mermaid: <https://mermaid.js.org/intro/>
+
+Tuto příručku berte jako první mapu. Nemá vás naučit všechno naráz. Má vás bezpečně dovést od čistého počítače až k první fungující změně v projektu.

@@ -1,108 +1,160 @@
-# Blum Next App Template
+# Příručka k projektu: Blum Next App Template
 
-Tento projekt je připravený základ webové aplikace. Nemusíte teď rozumět všem technickým názvům. Pro začátek stačí, když podle kroků níže zvládnete nainstalovat nástroje, projekt spustit, udělat první malou změnu a uložit ji přes Git.
+Tato příručka je určená pro studenty středních škol, kteří se během dvoutýdenní praxe poprvé setkávají s vývojem webové aplikace.
+
+Nemusíte předem znát Next.js, React, Git ani práci s databází. Cílem není porozumět hned všemu, ale bezpečně projít prvními kroky: připravit prostředí, spustit projekt, zorientovat se ve struktuře aplikace, udělat první malou změnu a odevzdat práci přes GitHub.
 
 > Všechny příkazy v této příručce jsou psané pro Windows PowerShell.
 
-<a id="obsah"></a>
+---
+
 ## Obsah
 
-- [Co vas ceka](#co-vas-ceka)
-- [Co budete stavet](#co-budete-stavet)
-- [1. Nainstalujte si nastroje](#1-nainstalujte-si-nastroje)
-- [2. Pripravte si Visual Studio Code](#2-pripravte-si-visual-studio-code)
-- [3. Ziskejte vlastni kopii projektu](#3-ziskejte-vlastni-kopii-projektu)
-- [4. Spustte projekt poprve](#4-spustte-projekt-poprve)
-- [5. Jak se vyznat v projektu](#5-jak-se-vyznat-v-projektu)
-- [6. Udelejte prvni malou zmenu](#6-udelejte-prvni-malou-zmenu)
-- [7. Git a GitHub bez stresu](#7-git-a-github-bez-stresu)
-- [8. Kdyz neco nefunguje](#8-kdyz-neco-nefunguje)
-- [9. Zadani praxe](#9-zadani-praxe)
-- [10. Tahak pojmu a prikazu](#10-tahak-pojmu-a-prikazu)
+- [1. Proč tento projekt děláme](#1-proč-tento-projekt-děláme)
+- [2. Co se během praxe naučíte](#2-co-se-během-praxe-naučíte)
+- [3. Co budete vytvářet](#3-co-budete-vytvářet)
+- [4. Co není cílem](#4-co-není-cílem)
+- [5. Plán práce na 2 týdny](#5-plán-práce-na-2-týdny)
+- [6. Příprava vývojového prostředí](#6-příprava-vývojového-prostředí)
+- [7. Příprava Visual Studio Code](#7-příprava-visual-studio-code)
+- [8. Získání vlastní kopie projektu](#8-získání-vlastní-kopie-projektu)
+- [9. Spuštění projektu](#9-spuštění-projektu)
+- [10. Jak se zorientovat v projektu](#10-jak-se-zorientovat-v-projektu)
+- [11. Mantine UI a návrh obrazovek](#11-mantine-ui-a-návrh-obrazovek)
+- [12. První bezpečná změna](#12-první-bezpečná-změna)
+- [13. Git a GitHub bez stresu](#13-git-a-github-bez-stresu)
+- [14. Když něco nefunguje](#14-když-něco-nefunguje)
+- [15. Jak pracovat s dokumentací](#15-jak-pracovat-s-dokumentací)
+- [16. Kde hledat další informace](#16-kde-hledat-další-informace)
+- [17. Tahák pojmů a příkazů](#17-tahák-pojmů-a-příkazů)
 
-<a id="co-vas-ceka"></a>
-## Co vas ceka
+---
 
-V této fázi budete dělat hlavně tyto věci:
+## 1. Proč tento projekt děláme
 
-1. nainstalujete si Visual Studio Code, Git a Node.js,
-2. otevřete projekt ve VS Code,
-3. spustíte aplikaci v prohlížeči,
-4. vytvoříte první vlastní stránku,
-5. uložíte změny přes Git a GitHub.
+Během praxe si vyzkoušíte, jak vzniká jednoduchá webová aplikace od prvního spuštění až po odevzdání změn.
 
-Projekt už v sobě má připravenou stránku, serverovou část i databázi. Vy na to budete postupně navazovat.
+Nejde o to naučit se všechno dokonale. Cílem je pochopit základní principy:
 
-```mermaid
-flowchart LR
-    A[Pripravit nastroje] --> B[Otevrit projekt]
-    B --> C[Spustit aplikaci]
-    C --> D[Udelat prvni zmenu]
-    D --> E[Ulozit zmenu pres Git]
-```
+- jak se pracuje s existujícím projektem,
+- jak vznikají stránky webové aplikace,
+- jak se skládá uživatelské rozhraní z komponent,
+- jak se pracuje s jednoduchými daty,
+- jak se ukládají změny pomocí Gitu,
+- jak se postupuje po menších krocích.
 
-<a id="co-budete-stavet"></a>
-## Co budete stavet
+Tyto dovednosti se používají při studiu softwarového inženýrství i v běžné práci vývojářů.
+
+---
+
+## 2. Co se během praxe naučíte
+
+Během praxe si vyzkoušíte:
+
+- nainstalovat nástroje potřebné pro vývoj,
+- spustit existující projekt,
+- najít důležité složky a soubory,
+- upravit jednoduchou stránku,
+- použít hotové UI komponenty,
+- vytvořit jednoduchý formulář,
+- uložit změny přes Git,
+- odevzdat výsledek přes GitHub.
+
+Nemusíte rozumět všem technickým detailům. Důležité je postupovat krok po kroku a umět vysvětlit, co jste vytvořili.
+
+---
+
+## 3. Co budete vytvářet
 
 Během praxe budete vytvářet jednoduchou aplikaci **Bazar** v rámci Blogic Store.
 
-Jejím cílem je, aby si spolupracovníci mezi sebou mohli nabídnout věci k prodeji nebo k přenechání zdarma. Aplikace nebude řešit samotnou platbu. Pomůže hlavně se zveřejněním nabídky a předáním kontaktu.
+Aplikace bude sloužit jako interní bazar pro spolupracovníky. Uživatelé v ní mohou nabízet věci k prodeji nebo k přenechání zdarma.
 
-Na konci by vaše aplikace měla umět aspoň toto:
+Příklady nabídek:
 
-- zobrazit seznam nabídek,
-- zobrazit detail nabídky,
-- přidat novou nabídku,
-- zobrazit kategorii nabídky,
-- změnit stav nabídky.
+- nábytek,
+- dětské věci,
+- oblečení,
+- elektronika,
+- knihy,
+- ostatní věci z domácnosti.
 
-Na práci máte 2 týdny. První týden je hlavně o spuštění projektu a vytvoření první funkční části. Druhý týden je o dokončení povinných bodů a případných vylepšeních.
+Aplikace nebude řešit samotnou platbu. Pomůže hlavně se zveřejněním nabídky a předáním kontaktu.
 
-```mermaid
-timeline
-  title Plan praxe na 2 tydny
-  section Prvni tyden
-    Den 1 : Priprava prostredi : Spusteni projektu
-    Zbytek tydne : Navrh dat : Seznam nabidek : Detail nabidky
-  section Druhy tyden
-    Zacatek : Formular : Kategorie : Stav nabidky
-    Konec : Kontrola aplikace : Vzhled : Volitelna rozsireni
-```
+Podrobné zadání je v samostatném dokumentu `PRAXE.md`.
 
-Podrobné zadání najdete níž v sekci [9. Zadani praxe](#9-zadani-praxe).
+---
 
-<a id="1-nainstalujte-si-nastroje"></a>
-## 1. Nainstalujte si nastroje
+## 4. Co není cílem
 
-Budete potřebovat jen čtyři věci:
+Není cílem vytvořit dokonalou produkční aplikaci.
+
+Není nutné:
+
+- znát celý Next.js,
+- rozumět všem částem šablony,
+- navrhovat vlastní databázi,
+- implementovat skutečné platby,
+- vytvořit kompletní přihlašování,
+- napsat vše od nuly bez pomoci dokumentace.
+
+Důležité je dokončit menší funkční celek a rozumět tomu, co jste vytvořili.
+
+---
+
+## 5. Plán práce na 2 týdny
+
+| Část praxe | Cíl |
+|---|---|
+| Den 1 | Připravit prostředí, spustit projekt, zorientovat se v projektu a udělat první malou změnu. |
+| Zbytek 1. týdne | Připravit data, vytvořit přehled inzerátů a detail inzerátu. |
+| Začátek 2. týdne | Vytvořit formulář pro nový inzerát, doplnit kategorie a stav inzerátu. |
+| Konec 2. týdne | Dokončit povinnou část, upravit vzhled, vyzkoušet aplikaci a případně doplnit volitelná rozšíření. |
+
+Na konci prvního týdne by aplikace měla umět zobrazit přehled inzerátů a detail vybraného inzerátu.
+
+Na konci druhého týdne by měla být hotová povinná část zadání.
+
+---
+
+## 6. Příprava vývojového prostředí
+
+Budete potřebovat:
 
 - Windows,
 - PowerShell,
 - Visual Studio Code,
 - Git,
-- Node.js a npm.
+- Node.js a npm,
+- GitHub účet.
 
 ### Visual Studio Code
 
-1. Otevřete <https://code.visualstudio.com/download>.
-2. Stáhněte si Windows instalátor.
-3. Spusťte instalaci.
-4. Po instalaci zavřete a znovu otevřete PowerShell.
+Visual Studio Code je editor, ve kterém budete projekt upravovat.
 
-Ověření:
+Postup:
+
+1. Otevřete oficiální dokumentaci: <https://code.visualstudio.com/docs/setup/windows>
+2. Nainstalujte Visual Studio Code pro Windows.
+3. Po instalaci zavřete a znovu otevřete PowerShell.
+
+Ověření v PowerShellu:
 
 ```powershell
 code --version
 ```
 
-Pokud příkaz `code` nefunguje, nevadí. VS Code můžete otevřít i přes nabídku Start nebo přes `File -> Open Folder...`.
+Pokud příkaz `code` nefunguje, nevadí. Visual Studio Code můžete otevřít přes nabídku Start a projekt otevřít přes `File -> Open Folder...`.
 
 ### Git
 
-1. Otevřete <https://git-scm.com/download/win>.
-2. Stáhněte a nainstalujte Git pro Windows.
-3. Ve většině případů můžete nechat výchozí nastavení instalátoru.
-4. Po instalaci znovu otevřete PowerShell.
+Git slouží k ukládání historie změn v projektu.
+
+Postup:
+
+1. Otevřete oficiální dokumentaci GitHubu: <https://docs.github.com/en/get-started/git-basics/set-up-git>
+2. Nainstalujte Git pro Windows.
+3. Po instalaci zavřete a znovu otevřete PowerShell.
 
 Ověření:
 
@@ -110,21 +162,24 @@ Ověření:
 git --version
 ```
 
-Pak si nastavte jméno a e-mail, které se budou zapisovat k vašim commitům:
+Nastavení jména a e-mailu:
 
 ```powershell
 git config --global user.name "Jan Novak"
 git config --global user.email "jan.novak@example.com"
 ```
 
-Tip: ideálně použijte stejný e-mail jako na GitHubu.
+Použijte ideálně stejný e-mail, jaký máte na GitHubu.
 
 ### Node.js a npm
 
-1. Otevřete <https://nodejs.org/en/download>.
-2. Stáhněte si Windows Installer (.msi) pro LTS verzi.
-3. Dokončete instalaci.
-4. Zavřete a znovu otevřete PowerShell.
+Node.js umožňuje spustit projekt na vašem počítači. npm slouží ke stažení knihoven, které projekt používá.
+
+Postup:
+
+1. Otevřete oficiální stránku: <https://nodejs.org/en/download>
+2. Stáhněte a nainstalujte LTS verzi pro Windows.
+3. Po instalaci zavřete a znovu otevřete PowerShell.
 
 Ověření:
 
@@ -133,61 +188,63 @@ node -v
 npm -v
 ```
 
-Pokud některý příkaz není rozpoznán, nejčastěji pomůže zavřít PowerShell a otevřít ho znovu. Když to nepomůže, instalace se pravděpodobně nedokončila správně.
+Pokud příkaz není rozpoznán, nejčastěji pomůže zavřít a znovu otevřít PowerShell. Pokud problém trvá, požádejte o pomoc mentora.
 
-<a id="2-pripravte-si-visual-studio-code"></a>
-## 2. Pripravte si Visual Studio Code
+---
 
-Jakmile máte VS Code nainstalované, udělejte toto:
+## 7. Příprava Visual Studio Code
 
-1. Otevřete projektovou složku ve VS Code.
+Po otevření projektu ve VS Code:
+
+1. Otevřete projektovou složku.
 2. Otevřete integrovaný terminál přes `Terminal -> New Terminal`.
-3. Zkontrolujte, že v terminálu běží PowerShell.
-4. Nainstalujte doporučená rozšíření.
+3. Zkontrolujte, že terminál používá PowerShell.
+4. Nainstalujte doporučená rozšíření projektu.
 
-V projektu už je připravený seznam doporučených rozšíření v [`.vscode/extensions.json`](.vscode/extensions.json).
+V projektu může být připravený seznam doporučených rozšíření v souboru `.vscode/extensions.json`.
 
-Nejdůležitější jsou:
+Doporučená rozšíření:
 
-- `Biome` pro kontrolu a úpravu kódu,
-- `EditorConfig` pro stejné formátování u všech studentů,
-- `Tailwind CSS IntelliSense` pro nápovědu ve stylech,
-- `Mermaid Chart` pro zobrazení diagramů v Markdown dokumentech.
+- **Biome** pro kontrolu a formátování kódu,
+- **EditorConfig** pro sjednocené formátování,
 
-Pokud v Markdown preview neuvidíte diagramy, nejdřív zkontrolujte, že máte nainstalované rozšíření `Mermaid Chart`.
+Pokud se v projektu nepoužívá Tailwind CSS, není potřeba instalovat Tailwind rozšíření.
 
-<a id="3-ziskejte-vlastni-kopii-projektu"></a>
-## 3. Ziskejte vlastni kopii projektu
+---
 
-Budete pracovat ve svém forku. To znamená, že si na GitHubu vytvoříte vlastní kopii šablony a budete měnit právě tu.
+## 8. Získání vlastní kopie projektu
 
-1. Na GitHubu klikněte na `Fork`.
-2. Otevřete PowerShell.
-3. Naklonujte si svůj fork.
+Budete pracovat ve svém forku. Fork je vaše vlastní kopie repozitáře na GitHubu.
+
+Postup:
+
+1. Na GitHubu otevřete výchozí repozitář projektu.
+2. Klikněte na `Fork`.
+3. Podle dokumentace GitHubu vytvořte vlastní kopii: <https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo>
+4. Ve svém forku zkopírujte URL repozitáře.
+5. Naklonujte projekt do počítače.
+
+Příklad příkazů:
 
 ```powershell
 git clone https://github.com/YOUR-USERNAME/blum-next-app-template.git
 cd blum-next-app-template
-```
-
-Pokud funguje příkaz `code`, můžete projekt rovnou otevřít takto:
-
-```powershell
 code .
 ```
 
-Pokud nefunguje, otevřete VS Code ručně a zvolte `File -> Open Folder...`.
+Pokud příkaz `code .` nefunguje, otevřete Visual Studio Code ručně a použijte `File -> Open Folder...`.
 
-Když je vše v pořádku:
+Kontrolní bod:
 
-- v PowerShellu jste ve složce `blum-next-app-template`,
-- ve VS Code vidíte složky `src`, `messages` a `public`,
-- můžete pokračovat dál ke spuštění projektu.
+- ve VS Code vidíte složky projektu,
+- v terminálu jste ve složce projektu,
+- vidíte soubory jako `package.json`, `src`, `public` nebo `messages`.
 
-<a id="4-spustte-projekt-poprve"></a>
-## 4. Spustte projekt poprve
+---
 
-V otevřeném projektu spusťte v PowerShellu tyto příkazy:
+## 9. Spuštění projektu
+
+V terminálu ve složce projektu spusťte:
 
 ```powershell
 npm install
@@ -195,321 +252,241 @@ npm run db:migrate
 npm run dev
 ```
 
-Pak otevřete prohlížeč na adrese `http://localhost:3000`.
-
-Co tyto příkazy dělají:
+Co příkazy dělají:
 
 - `npm install` stáhne knihovny, které projekt potřebuje,
-- `npm run db:migrate` připraví lokální databázi,
+- `npm run db:migrate` připraví lokální databázi, pokud ji šablona používá,
 - `npm run dev` spustí vývojový server.
 
-```mermaid
-flowchart LR
-    A[Otevri PowerShell ve slozce projektu] --> B[npm install]
-    B --> C[npm run db:migrate]
-    C --> D[npm run dev]
-    D --> E[Otevri http://localhost:3000]
-```
-
-Když všechno funguje, uvidíte první verzi aplikace.
-
-### Jak poznate, ze jste udelali vse spravne
-
-- v terminálu nevidíte červenou chybu, která by běh zastavila,
-- v prohlížeči se otevře aplikace místo chybové stránky,
-- po uložení změny v souboru se stránka často sama obnoví.
-
-Pokud tohle nevidíte, přeskočte do sekce [8. Kdyz neco nefunguje](#8-kdyz-neco-nefunguje).
-
-<a id="5-jak-se-vyznat-v-projektu"></a>
-## 5. Jak se vyznat v projektu
-
-Na začátek vám stačí znát jen několik složek:
+Poté otevřete v prohlížeči:
 
 ```text
-src/
-  app/         stranky a serverove endpointy
-  components/  znovupouzitelne casti obrazovky
-  db/          databaze a migrace
-messages/      texty aplikace
-public/        obrazky a dalsi verejne soubory
+http://localhost:3000
 ```
-
-### Kde zacit s jednoduchou zmenou
-
-- když chcete změnit stránku, začněte ve `src/app/`,
-- když chcete změnit text, hledejte nejdřív ve stránce a pak v `messages/`,
-- když chcete přidat obrázek, začněte ve složce `public/`,
-- když chcete udělat část obrazovky, která se má opakovat, dívejte se do `src/components/`.
-
-### Ceho se zatim nemusite dotykat
-
-Pokud jen spouštíte projekt a děláte první malé změny, zatím nemusíte upravovat:
-
-- konfigurační soubory v rootu projektu,
-- databázové migrace,
-- části kódu, kterým zatím nerozumíte.
-
-To není chyba. Na začátku je správně držet se jednoduchých změn.
-
-### Tri soubory, ktere budete potkavat nejcasteji
-
-- `page.tsx` znamená stránku,
-- `layout.tsx` znamená společný obal pro více stránek,
-- `route.ts` znamená serverový endpoint.
-
-### Jedna specialni slozka
-
-V projektu už teď uvidíte složku [`src/app/[locale]`](src/app/%5Blocale%5D). To jen znamená, že část adresy v prohlížeči se mění podle jazyka. Proto vidíte adresu jako `/cs`.
-
-### Jak zmenit text a preklad
-
-Některé texty najdete přímo ve stránce. Jiné texty jsou uložené zvlášť ve složce [`messages`](messages).
-
-To pro vás znamená:
-
-- když text najdete přímo v `page.tsx`, upravíte ho tam,
-- když ho tam nenajdete, podívejte se do [`messages/cs.json`](messages/cs.json),
-- `/cs` v adrese znamená českou verzi stránky,
-- když přidáte nový text, je dobré myslet i na to, že může být potřeba jako překlad.
-
-Pro začátek si stačí zapamatovat jen toto: text nemusí být vždy napsaný přímo ve stránce.
-
-### Jak projekt funguje jako celek
-
-V šabloně už je jedna hotová cesta od dat až po obrazovku. Nemusíte znát každý detail. Stačí si zapamatovat směr:
-
-```mermaid
-flowchart LR
-    A[Databaze sqlite.db] --> B[Serverovy endpoint route.ts]
-    B --> C[Hook useSystemSettings]
-    C --> D[Komponenta na strance]
-```
-
-V tomto projektu ji najdete v těchto souborech:
-
-- [`src/app/api/system-settings/route.ts`](src/app/api/system-settings/route.ts),
-- [`src/hooks/useSystemSettings.ts`](src/hooks/useSystemSettings.ts),
-- [`src/components/infrastructure/MaintenanceModal.tsx`](src/components/infrastructure/MaintenanceModal.tsx).
-
-To je dobrý první příklad toho, že data nemusí být napsaná přímo ve stránce.
-
-<a id="6-udelejte-prvni-malou-zmenu"></a>
-## 6. Udelejte prvni malou zmenu
-
-První malá změna bude vytvoření vlastní stránky.
-
-### Krok 1: vytvorte novou slozku a soubor
-
-Vytvořte tento soubor:
-
-```text
-src/app/[locale]/moje-prvni-stranka/page.tsx
-```
-
-### Krok 2: vlozte tento kod
-
-```tsx
-export default function MojePrvniStrankaPage() {
-  return <h1>Moje prvni stranka</h1>;
-}
-```
-
-### Krok 3: otevrite stranku v prohlizeci
-
-Otevřete adresu:
-
-```text
-http://localhost:3000/cs/moje-prvni-stranka
-```
-
-Pokud stránku vidíte, udělali jste první vlastní změnu správně.
-
-### Jak upravim existujici stranku
-
-Když nechcete vytvářet novou stránku, můžete upravit už existující soubor [`src/app/[locale]/page.tsx`](src/app/%5Blocale%5D/page.tsx).
-
-To je často nejrychlejší způsob, jak si něco bezpečně vyzkoušet.
 
 Kontrolní bod:
 
-- uložíte soubor,
-- obnovíte stránku `/cs`,
-- uvidíte změněný text nebo jiný obsah.
+- v terminálu není chyba, která zastavila běh aplikace,
+- v prohlížeči se otevře aplikace,
+- při úpravě souboru se stránka po uložení obnoví nebo změnu uvidíte po ručním obnovení stránky.
 
-### Jak pridam cast obrazovky
+Pokud projekt nejde spustit, podívejte se do sekce [Když něco nefunguje](#14-když-něco-nefunguje).
 
-Když chcete něco používat na více místech, patří to obvykle do složky [`src/components`](src/components).
+---
 
-Pro začátek vám stačí vědět toto:
+## 10. Jak se zorientovat v projektu
 
-- stránka je místo, kde skládáte obsah dohromady,
-- komponenta je menší část obrazovky, kterou můžete použít znovu.
-
-Nemusíte to hned umět napsat od nuly. Důležité je vědět, kam taková změna patří.
-
-### Jak pridam obrazek
-
-Obrázek patří do složky [`public`](public).
-
-Pak ho stránka může načíst přes cestu jako:
+Na začátek stačí znát několik základních složek.
 
 ```text
-/muj-obrazek.png
+src/
+  app/          stránky a serverové endpointy
+  components/   znovupoužitelné části obrazovky
+  db/           databáze a migrace, pokud je projekt používá
+messages/       texty aplikace a překlady
+public/         obrázky a veřejné soubory
 ```
 
-To je dobrý začátek, když chcete do projektu přidat logo, fotku nebo ikonku.
+### Kde začít hledat
 
-### Volitelne na pozdeji
+- Stránky hledejte ve složce `src/app/`.
+- Opakovaně použitelné části obrazovky hledejte ve složce `src/components/`.
+- Texty a překlady mohou být ve složce `messages/`.
+- Obrázky, logo nebo veřejné soubory patří do složky `public/`.
 
-Nemusíte to dělat hned teď, ale brzo se vám budou hodit i tyto tři vzory.
+### Důležité názvy souborů v Next.js
 
-#### Priklad layoutu
+- `page.tsx` znamená stránku.
+- `layout.tsx` znamená společné rozložení pro více stránek.
+- `route.ts` znamená serverový endpoint.
 
-```text
-src/app/[locale]/dashboard/layout.tsx
-```
+Podrobnosti hledejte v oficiální dokumentaci Next.js:
 
-```tsx
-import type { PropsWithChildren } from "react";
+- Project Structure: <https://nextjs.org/docs/app/getting-started/project-structure>
+- App Router: <https://nextjs.org/docs/app>
+- Route Handlers: <https://nextjs.org/docs/app/api-reference/file-conventions/route>
+- Dynamic Routes: <https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes>
 
-export default function DashboardLayout({ children }: PropsWithChildren) {
-  return <section>{children}</section>;
-}
-```
+### Čemu se na začátku nemusíte věnovat
 
-#### Priklad endpointu
+Pokud jen spouštíte projekt a plníte základní zadání, nemusíte hned upravovat:
 
-```text
-src/app/api/ping/route.ts
-```
+- konfigurační soubory v kořenové složce projektu,
+- databázové migrace,
+- pokročilé serverové endpointy,
+- části kódu, kterým zatím nerozumíte.
 
-```ts
-export function GET() {
-  return Response.json({ message: "pong" });
-}
-```
+Když si nejste jistí, jestli daný soubor upravovat, zeptejte se mentora.
 
-#### Priklad dynamicke adresy s ID
+---
 
-```text
-src/app/[locale]/items/[id]/page.tsx
-```
+## 11. Mantine UI a návrh obrazovek
 
-```tsx
-export default async function ItemPage(props: PageProps<"/[locale]/items/[id]">) {
-  const { id } = await props.params;
+Projekt používá **Mantine UI**. Mantine je knihovna hotových React komponent, ze kterých můžete skládat obrazovky aplikace.
 
-  return <h1>Polozka {id}</h1>;
-}
-```
+Nemusíte si psát všechny prvky od začátku. V dokumentaci Mantine najdete například:
 
-To znamená, že stejný soubor může obsloužit například `/cs/items/1` i `/cs/items/25`.
+- tlačítka,
+- karty,
+- formulářová pole,
+- badge,
+- rozvržení stránky,
+- modální okna,
+- notifikace.
 
-<a id="7-git-a-github-bez-stresu"></a>
-## 7. Git a GitHub bez stresu
+Oficiální dokumentace:
 
-Po každé větší změně je dobré ji uložit do vlastní větve.
+- Mantine Core: <https://mantine.dev/core/package/>
+- Mantine Forms: <https://mantine.dev/form/use-form/>
+- Mantine Notifications: <https://mantine.dev/x/notifications/>
 
-```mermaid
-flowchart LR
-    A[Fork na GitHubu] --> B[git clone]
-    B --> C[git checkout -b moje-zmena]
-    C --> D[Upravit soubory]
-    D --> E[git add .]
-    E --> F[git commit]
-    F --> G[git push -u origin moje-zmena]
-    G --> H[Pull request na GitHubu]
-```
+Mantine má také hotové šablony a příklady bloků obrazovek:
 
-Praktický příklad:
+- Mantine UI šablony: <https://ui.mantine.dev/>
+
+Při práci na bazaru se vám mohou hodit hlavně tyto typy komponent:
+
+- `Card` pro zobrazení jednoho inzerátu,
+- `Badge` pro kategorii nebo stav,
+- `Button` pro akce,
+- `TextInput` a `Textarea` pro formuláře,
+- `Select` pro výběr kategorie nebo stavu,
+- `Checkbox` pro volbu „zdarma“,
+- `SimpleGrid` nebo `Grid` pro rozložení karet,
+- `Group` a `Stack` pro uspořádání prvků.
+
+Doporučený postup:
+
+1. Najděte podobný příklad v Mantine dokumentaci nebo v Mantine UI šablonách.
+2. Podívejte se, jaké komponenty používá.
+3. Využijte stejný princip ve své obrazovce.
+4. Neupravujte zbytečně mnoho vlastních stylů.
+
+Cílem je jednoduchá, čitelná a použitelná aplikace, ne složitý design.
+
+---
+
+## 12. První bezpečná změna
+
+První změna má sloužit hlavně k ověření, že dokážete upravit projekt a vidět výsledek v prohlížeči.
+
+Doporučený postup:
+
+1. Najděte existující stránku v projektu.
+2. Změňte krátký text nebo nadpis.
+3. Uložte soubor.
+4. Ověřte změnu v prohlížeči.
+5. Vraťte text zpět nebo pokračujte další malou úpravou.
+
+Pokud chcete vytvořit novou testovací stránku, nejdříve se podívejte:
+
+- jak v projektu vypadá existující soubor `page.tsx`,
+- kde je uložený,
+- jaká adresa v prohlížeči mu odpovídá.
+
+Oficiální dokumentace k orientaci:
+
+- Next.js Project Structure: <https://nextjs.org/docs/app/getting-started/project-structure>
+- Next.js App Router: <https://nextjs.org/docs/app>
+
+Kontrolní bod:
+
+- našli jste stránku v projektu,
+- provedli jste malou změnu,
+- změna se zobrazila v prohlížeči,
+- víte, který soubor jste upravili.
+
+---
+
+## 13. Git a GitHub bez stresu
+
+Git slouží k ukládání změn. GitHub slouží k tomu, aby byla vaše práce uložená online a mohla být odevzdána.
+
+Doporučený jednoduchý postup:
+
+1. Vytvořit novou větev.
+2. Udělat změnu.
+3. Zkontrolovat změněné soubory.
+4. Vytvořit commit.
+5. Nahrát větev na GitHub.
+6. Vytvořit pull request.
+
+Příklad základních příkazů:
 
 ```powershell
-git checkout -b moje-prvni-zmena
+git checkout -b moje-zmena
+git status
 git add .
-git commit -m "Add first page"
-git push -u origin moje-prvni-zmena
+git commit -m "Popis zmeny"
+git push -u origin moje-zmena
 ```
 
-Pak na GitHubu otevřete pull request ze své větve do `main` ve svém forku.
+Pull request vytvoříte na GitHubu podle dokumentace:
 
-### Jak poznate, ze se zmena ulozila na GitHub
+- Creating a pull request from a fork: <https://docs.github.com/articles/creating-a-pull-request-from-a-fork>
+
+Kontrolní bod:
 
 - po `git push` nevidíte červenou chybu,
 - na GitHubu vidíte svou větev nebo nový commit,
 - v pull requestu vidíte změny, které jste udělali.
 
-### Co obvykle odevzdavate
+Před commitem nebo pushem může projekt spustit automatickou kontrolu. Pokud se proces zastaví, přečtěte chybovou zprávu a zkuste chybu opravit. Pokud si nejste jistí, pošlete ji mentorovi.
 
-Na konci praxe obvykle odevzdáte:
+---
 
-- odkaz na váš fork nebo pull request,
-- krátký popis toho, co aplikace umí,
-- informaci, které povinné části máte hotové,
-- případně seznam volitelných rozšíření, která jste stihli.
-
-Nejdůležitější je odevzdat to, co je už nahrané na GitHubu, ne jen uložené v počítači.
-
-Projekt před commitem a před pushem automaticky zkontroluje, jestli je kód v pořádku. Pokud se proces zastaví, není to tragédie. Jen je potřeba opravit chybu a zkusit to znovu.
-
-<a id="8-kdyz-neco-nefunguje"></a>
-## 8. Kdyz neco nefunguje
+## 14. Když něco nefunguje
 
 Chyby jsou normální součást práce. Neznamenají, že jste něco nenávratně pokazili.
 
-### `node`, `npm` nebo `git` neni rozpoznan jako prikaz
+### `node`, `npm` nebo `git` není rozpoznán jako příkaz
 
 1. Zavřete PowerShell.
 2. Otevřete ho znovu.
 3. Zkuste příkaz ještě jednou.
 
-Když to nepomůže, instalace nástroje pravděpodobně neproběhla správně.
+Pokud to nepomůže, instalace nástroje pravděpodobně neproběhla správně.
 
-### `code` neni rozpoznan jako prikaz
+### `code` není rozpoznán jako příkaz
 
-Otevřete VS Code přes nabídku Start a použijte `File -> Open Folder...`.
+Otevřete Visual Studio Code přes nabídku Start a použijte `File -> Open Folder...`.
 
-### `npm install` skonci chybou
+### `npm install` skončí chybou
 
-Zkontrolujte nejdřív:
+Zkontrolujte:
 
 ```powershell
 node -v
 npm -v
 ```
 
-Pokud tyto příkazy fungují, zavřete terminál a zkuste `npm install` znovu.
+Pokud příkazy fungují, zkuste zavřít terminál a spustit `npm install` znovu.
 
-### Port 3000 je obsazeny
+### Port 3000 je obsazený
 
-Next.js obvykle nabídne jiný port. Když se vás terminál zeptá, jestli chcete použít jiný port, potvrďte to.
+Next.js obvykle nabídne jiný port. Pokud se terminál zeptá, jestli chcete použít jiný port, potvrďte to.
 
-### Commit se zastavi
+### Commit nebo push se zastaví
 
-Spusťte:
+Spusťte kontrolní příkazy podle nastavení projektu. Typicky může jít například o:
 
 ```powershell
-npm run ts
 npm run lint
-```
-
-### Push se zastavi
-
-Spusťte:
-
-```powershell
 npm run build
 ```
 
-### Nova stranka se nezobrazuje
+Pokud nevíte, jaký příkaz použít, podívejte se do souboru `package.json` nebo se zeptejte mentora.
+
+### Nová stránka se nezobrazuje
 
 Zkontrolujte:
 
-- že se soubor opravdu jmenuje `page.tsx`,
-- že je ve správné složce,
-- že otevíráte adresu s `/cs/` na začátku.
+- zda se soubor jmenuje `page.tsx`,
+- zda je ve správné složce,
+- zda otevíráte správnou adresu v prohlížeči,
+- zda vývojový server stále běží.
 
-### Kdy pozadat o pomoc
+### Kdy požádat o pomoc
 
 Požádejte o pomoc, když:
 
@@ -517,238 +494,81 @@ Požádejte o pomoc, když:
 - stejná chyba se opakuje pořád dokola,
 - nejste si jistí, jestli opravujete správnou věc.
 
-Když píšete učiteli nebo mentorovi, pošlete:
+Když píšete mentorovi, pošlete:
 
 - co jste chtěli udělat,
 - jaký příkaz jste spustili,
-- co jste čekali, že uvidíte,
+- co jste čekali,
 - co se místo toho stalo,
-- ideálně screenshot terminálu nebo obrazovky.
-
-To velmi zrychlí pomoc.
-
-<a id="9-zadani-praxe"></a>
-## 9. Zadani praxe
-
-### Cil projektu
-
-Cílem je vytvořit jednoduchou aplikaci **Bazar**, která umožní spolupracovníkům nabízet mezi sebou věci k prodeji nebo k přenechání zdarma.
-
-Aplikace slouží jen pro zveřejnění nabídky a předání kontaktu. Platba nebude součástí aplikace. Uživatelé si ji vyřeší mezi sebou.
-
-### Povinna cast
-
-#### 1. Seznam nabidek
-
-Vytvořte stránku se seznamem bazarových nabídek.
-
-Každá nabídka v seznamu bude obsahovat:
-
-- název věci,
-- krátký popis,
-- cenu nebo informaci, že je věc zdarma,
-- kategorii,
-- stav nabídky.
-
-Stav nabídky může být například:
-
-- dostupné,
-- rezervováno,
-- prodáno nebo předáno.
-
-#### 2. Detail nabidky
-
-Po kliknutí na nabídku se zobrazí detail nabídky.
-
-Detail bude obsahovat:
-
-- název věci,
-- delší popis,
-- cenu nebo informaci `zdarma`,
-- kategorii,
-- kontakt na nabízejícího,
-- stav nabídky.
-
-#### 3. Pridani nove nabidky
-
-Vytvořte formulář pro přidání nové nabídky.
-
-Formulář bude obsahovat:
-
-- název věci,
-- popis,
-- cenu,
-- možnost označit nabídku jako zdarma,
-- kategorii,
-- kontakt na nabízejícího.
-
-Po odeslání formuláře se nová nabídka zobrazí v seznamu.
-
-#### 4. Kategorie nabidek
-
-Nabídky rozdělte do několika základních kategorií.
-
-Doporučené kategorie:
-
-- nábytek,
-- dětské věci,
-- oblečení,
-- elektronika,
-- knihy,
-- ostatní.
-
-Kategorie musí být viditelná v seznamu i v detailu nabídky.
-
-#### 5. Zmena stavu nabidky
-
-U nabídky musí být možné změnit její stav.
-
-Minimálně bude možné rozlišit:
-
-- dostupné,
-- rezervováno,
-- prodáno nebo předáno.
-
-Tato část může být řešena jednoduše, například tlačítkem nebo výběrem ze seznamu.
-
-### Volitelna rozsireni
-
-Volitelné body jsou pro studenty, kteří dokončí povinnou část dříve nebo si chtějí vyzkoušet něco navíc.
-
-#### 1. Vyhledavani
-
-Přidejte vyhledávací pole, které umožní hledat nabídky podle názvu nebo popisu.
-
-#### 2. Filtrovani nabidek
-
-Přidejte možnost filtrovat nabídky podle:
-
-- kategorie,
-- stavu nabídky,
-- toho, zda je nabídka zdarma.
-
-#### 3. Obrazek nabidky
-
-Umožněte k nabídce přidat obrázek.
-
-Jednodušší varianta:
-
-- použít připravené ilustrační obrázky,
-- nebo zadat URL obrázku.
-
-Pokročilejší varianta:
-
-- umožnit nahrání obrázku z počítače.
-
-#### 4. QR platba
-
-U placené nabídky zobrazte možnost QR platby.
-
-Aplikace nemusí skutečně zpracovávat platbu. Stačí například:
-
-- zobrazit ukázkový QR kód,
-- připravit místo, kde by QR kód byl,
-- zobrazit informaci, že platbu si uživatelé řeší mezi sebou.
-
-#### 5. Prihlaseni pres Google
-
-Pokud budete chtít vyzkoušet pokročilejší rozšíření, můžete přidat přihlášení přes Google.
-
-Po přihlášení může aplikace například:
-
-- zobrazovat jméno přihlášeného uživatele,
-- automaticky předvyplnit kontakt u nové nabídky,
-- umožnit úpravu pouze vlastních nabídek,
-- skrýt formulář pro nepřihlášené uživatele.
-
-Tato část není povinná.
-
-#### 6. Uprava nebo smazani vlastni nabidky
-
-Přidejte možnost upravit nebo smazat již vytvořenou nabídku.
-
-Jednodušší varianta:
-
-- úpravu a smazání může provést kdokoliv.
-
-Pokročilejší varianta:
-
-- úpravu a smazání může provést pouze autor nabídky po přihlášení.
-
-### Minimum pro uspesne splneni
-
-Pro splnění by aplikace měla zvládnout:
-
-- zobrazit seznam nabídek,
-- zobrazit detail nabídky,
-- přidat novou nabídku,
-- zobrazit kategorii nabídky,
-- měnit stav nabídky.
-
-### Doporuceny postup prace
-
-#### Prvni tyden
-
-První týden je určený pro seznámení s projektem a vytvoření základní funkční části aplikace.
-
-Doporučený postup:
-
-1. První den projděte kroky 1 až 6 v této příručce.
-2. Připravte si jednoduchou strukturu jedné nabídky.
-3. Vytvořte několik ukázkových nabídek, na kterých budete aplikaci zkoušet.
-4. Vytvořte stránku se seznamem nabídek.
-5. Přidejte detail nabídky.
-
-Na konci prvního týdne by aplikace měla umět zobrazit seznam nabídek a detail vybrané nabídky.
-
-#### Druhy tyden
-
-Druhý týden je určený pro dokončení povinných částí, úpravu vzhledu a případná volitelná rozšíření.
-
-Doporučený postup:
-
-1. Vytvořte formulář pro přidání nabídky.
-2. Doplňte kategorii nabídky.
-3. Přidejte možnost změnit stav nabídky.
-4. Ověřte základní scénář: seznam, detail, přidání nové nabídky, změna stavu.
-5. Upravte vzhled aplikace, aby byla přehledná.
-6. Pokud stíháte, pokračujte volitelnými rozšířeními.
-
-### Co se bude hodnotit
-
-Hodnotit se bude hlavně:
-
-- splnění povinných bodů,
-- funkčnost aplikace,
-- jednoduché a srozumitelné ovládání,
-- přehlednost kódu,
-- schopnost vysvětlit vlastní řešení.
-
-Nejde o vytvoření dokonalého produktu. Důležité je pochopit základní principy a dokončit menší funkční celek.
-
-### Vystup na konci praxe
-
-Na konci praxe student odevzdá:
-
-- funkční aplikaci,
-- krátký popis toho, co aplikace umí,
-- informaci, které povinné části jsou hotové,
-- případně seznam volitelných rozšíření, která se podařilo dokončit.
-
-<a id="10-tahak-pojmu-a-prikazu"></a>
-## 10. Tahak pojmu a prikazu
-
-### Kratky slovnicek
-
-- `repozitář`: složka projektu sledovaná Gitem,
-- `fork`: vaše vlastní kopie repozitáře na GitHubu,
-- `clone`: stažení repozitáře do počítače,
-- `branch`: větev, tedy oddělená pracovní linka pro změny,
-- `commit`: uložený bod v historii změn,
-- `stránka`: soubor `page.tsx`, který něco zobrazí v prohlížeči,
-- `endpoint`: soubor `route.ts`, který vrací data.
-
-### Tahak prikazu
+- screenshot obrazovky nebo terminálu.
+
+---
+
+## 15. Jak pracovat s dokumentací
+
+Dokumentace není kniha, kterou musíte přečíst od začátku do konce.
+
+Používejte ji jako mapu:
+
+1. Nejprve se podívejte do existujícího kódu v projektu.
+2. Najděte podobnou část v oficiální dokumentaci.
+3. Zaměřte se hlavně na jednoduché příklady.
+4. Vyzkoušejte malou změnu.
+5. Pokud chyba trvá, zeptejte se mentora.
+
+Při hledání se ptejte konkrétně:
+
+- Jak v Next.js vytvořím stránku?
+- Jak v Mantine zobrazím kartu?
+- Jak v Mantine vytvořím formulář?
+- Jak v GitHubu vytvořím pull request?
+
+Nepoužívejte náhodné návody bez ověření. Preferujte oficiální dokumentaci nástroje, se kterým pracujete.
+
+---
+
+## 16. Kde hledat další informace
+
+| Téma | Co hledat | Odkaz |
+|---|---|---|
+| VS Code | instalace a základní práce ve Windows | <https://code.visualstudio.com/docs/setup/windows> |
+| Git | instalace a základní nastavení | <https://docs.github.com/en/get-started/git-basics/set-up-git> |
+| GitHub fork | vytvoření vlastní kopie repozitáře | <https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo> |
+| Pull request | odevzdání změn přes GitHub | <https://docs.github.com/articles/creating-a-pull-request-from-a-fork> |
+| Node.js | stažení LTS verze | <https://nodejs.org/en/download> |
+| Next.js struktura projektu | složka `app`, `page.tsx`, `layout.tsx` | <https://nextjs.org/docs/app/getting-started/project-structure> |
+| Next.js App Router | princip routování | <https://nextjs.org/docs/app> |
+| Next.js route handlers | serverové endpointy | <https://nextjs.org/docs/app/api-reference/file-conventions/route> |
+| Next.js dynamic routes | detail podle ID | <https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes> |
+| Mantine Core | základní UI komponenty | <https://mantine.dev/core/package/> |
+| Mantine Forms | práce s formuláři | <https://mantine.dev/form/use-form/> |
+| Mantine Notifications | potvrzení po akci | <https://mantine.dev/x/notifications/> |
+| Mantine UI | hotové šablony a bloky obrazovek | <https://ui.mantine.dev/> |
+| Better Auth | volitelné přihlášení v Next.js | <https://better-auth.com/docs/integrations/next> |
+| Google přihlášení v Better Auth | volitelné Google přihlášení | <https://www.better-auth.com/docs/authentication/google> |
+| Google OAuth | vytvoření OAuth klienta | <https://developers.google.com/identity/protocols/oauth2/web-server> |
+| Biome | kontrola a formátování kódu | <https://biomejs.dev/reference/vscode/> |
+| EditorConfig | jednotné formátování v editorech | <https://editorconfig.org/> |
+
+---
+
+## 17. Tahák pojmů a příkazů
+
+### Krátký slovníček
+
+- **repozitář**: složka projektu sledovaná Gitem,
+- **fork**: vaše vlastní kopie repozitáře na GitHubu,
+- **clone**: stažení repozitáře do počítače,
+- **branch**: větev, tedy oddělená pracovní linka pro změny,
+- **commit**: uložený bod v historii změn,
+- **pull request**: návrh změny na GitHubu,
+- **stránka**: v Next.js typicky soubor `page.tsx`,
+- **layout**: společný obal pro více stránek,
+- **komponenta**: menší část obrazovky, kterou lze použít opakovaně,
+- **endpoint**: serverová část aplikace, která vrací data,
+- **UI knihovna**: sada hotových komponent pro tvorbu obrazovek.
+
+### Tahák příkazů
 
 ```powershell
 git --version
@@ -764,19 +584,26 @@ npm run db:migrate
 npm run dev
 
 git checkout -b moje-zmena
+git status
 git add .
 git commit -m "Popis zmeny"
 git push -u origin moje-zmena
 ```
 
-### Kde hledat dal
+---
 
-- VS Code pro Windows: <https://code.visualstudio.com/docs/setup/windows>
-- Git setup: <https://docs.github.com/en/get-started/git-basics/set-up-git>
-- Node.js download: <https://nodejs.org/en/download>
-- Struktura projektu v Next.js: <https://nextjs.org/docs/app/getting-started/project-structure>
-- Route handlers v Next.js: <https://nextjs.org/docs/app/api-reference/file-conventions/route>
-- Dynamické adresy v Next.js: <https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes>
-- Mermaid: <https://mermaid.js.org/intro/>
+## Závěr
 
-Tuto příručku berte jako první mapu. Nemá vás naučit všechno naráz. Má vás bezpečně dovést od čistého počítače až k první fungující změně v projektu.
+Tuto příručku berte jako první mapu. Nemá vás naučit všechno najednou. Má vás bezpečně dovést od čistého počítače k první fungující změně v projektu.
+
+Po dokončení praxe byste měli rozumět tomu:
+
+- jak se spouští existující webový projekt,
+- jak se v projektu hledají důležité soubory,
+- jak vzniká jednoduchá stránka,
+- jak se skládá UI z komponent,
+- jak se pracuje s formulářem,
+- jak se změny ukládají pomocí Gitu,
+- jak se práce odevzdává přes GitHub.
+
+To jsou základy, na kterých stojí další studium softwarového inženýrství i praktický vývoj aplikací.

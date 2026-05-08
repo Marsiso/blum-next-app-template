@@ -70,6 +70,11 @@ Doporučení:
 
 ---
 
+
+Referenční návrhy obrazovek jsou vložené přímo u povinných úloh, kterých se týkají. Slouží jako inspirace pro rozložení stránky, hlavní prvky a způsob ovládání. Není nutné je kopírovat přesně pixel po pixelu. Důležité je zachovat hlavní prvky obrazovky a použít komponenty z Mantine UI.
+
+Obrázky použité pouze v dokumentaci neumisťujte do složky `public`. Složka `public` je určená pro statické soubory samotné aplikace. Referenční obrazovky uložte do složky `docs/assets/screens/`.
+
 ## 4. Práce s daty
 
 Mentor určí, jakým způsobem budete v projektu ukládat data.
@@ -107,6 +112,12 @@ Každý inzerát v přehledu zobrazí:
 
 Cílem je, aby uživatel rychle poznal, jaké věci jsou v bazaru dostupné.
 
+Referenční návrh obrazovky:
+
+![Přehled inzerátů – desktop](docs/assets/screens/listing-overview-desktop.png)
+
+![Přehled inzerátů – mobil](docs/assets/screens/listing-overview-mobile.png)
+
 Doporučené Mantine komponenty:
 
 - `Card`,
@@ -143,6 +154,12 @@ Detail zobrazí:
 
 Cílem je, aby zájemce získal všechny důležité informace na jednom místě.
 
+Referenční návrh obrazovky:
+
+![Detail inzerátu – desktop](docs/assets/screens/listing-details-desktop.png)
+
+![Detail inzerátu – mobil](docs/assets/screens/listing-details-mobile.png)
+
 Doporučení:
 
 - detail může být samostatná stránka,
@@ -172,6 +189,12 @@ Formulář bude obsahovat:
 - kontakt na nabízejícího.
 
 Po odeslání formuláře se nový inzerát zobrazí v přehledu.
+
+Referenční návrh obrazovky:
+
+![Vytvoření inzerátu – desktop](docs/assets/screens/create-listing-desktop.png)
+
+![Vytvoření inzerátu – mobil](docs/assets/screens/create-listing-mobile.png)
 
 Doporučené Mantine komponenty:
 
